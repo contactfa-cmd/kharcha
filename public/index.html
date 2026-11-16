@@ -221,6 +221,30 @@ button.row:hover{background:var(--fill);border-radius:12px;border-color:transpar
 .subs div{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
 .subs b{color:var(--ink);font-weight:700}
 
+
+/* net worth */
+.nwhero .big{font-family:var(--num);font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.nwchart{width:100%;height:auto;display:block;margin-top:12px}
+.nwrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.nwrow:first-of-type{border-top:0}
+.nwrow .l{min-width:0;flex:1}.nwrow .r{text-align:right;flex:none}
+.nwrow.off .l{opacity:.5}
+.nwgh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.nwstick{position:sticky;top:-8px;z-index:3;background:var(--card);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.nuitem{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.nuhead{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14.5px;color:var(--ink)}
+.gainline:empty{display:none}
+.tblwrap{overflow-x:auto}
+table.nwt{border-collapse:separate;border-spacing:0;font-size:13.5px;width:max-content}
+.nwt th,.nwt td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.nwt th:first-child,.nwt td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;width:124px;min-width:124px;max-width:124px;overflow:hidden;text-overflow:ellipsis;box-shadow:1px 0 0 var(--line)}
+.nwt th.m{text-align:center;font-weight:800;border-left:1px solid var(--line)}
+.nwt tr.sub2 th{font-size:11.5px;color:var(--ink3);font-weight:600}
+.nwt tr.grp td{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);background:var(--fill)}
+.nwt tr.tot td{font-weight:700}
+.nwt tr.net td{font-weight:800;font-size:15px;border-top:2px solid var(--ink)}
+.nwt .mute{color:var(--ink3)}
+.nwt .gainp{color:var(--accent);font-weight:700}.nwt .gainn{color:var(--over);font-weight:700}
 /* goals */
 .goal .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .goal h3{margin:0;font-size:18px;font-weight:800;font-family:var(--num)}
@@ -390,6 +414,8 @@ const P={
   reports:'<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/>',
   plan:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   goals:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  wealth:'<path d="M3.5 18.5 9 12.5l3.5 3.5 8-9"/><path d="M15 7h5.5v5.5"/>',
+  up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
   x:'<path d="M6 6l12 12M18 6 6 18"/>',
@@ -457,11 +483,11 @@ const FREQL={monthly:'Monthly',quarterly:'Every 3 months',halfyearly:'Every 6 mo
 
 /* ============ state ============ */
 const LKEY='kharcha.v1';
-const blank=()=>({v:1,settings:{income:100000,saving:0,mode:'fixed',subs:{}},incomes:{},savings:{},fixed:[],planned:[],goals:[],cards:[],billPaid:{},sample:false,setup:false});
+const blank=()=>({v:1,settings:{income:100000,saving:0,mode:'fixed',subs:{}},incomes:{},savings:{},fixed:[],planned:[],goals:[],cards:[],billPaid:{},nw:nwBlank(),sample:false,setup:false});
 let S=Object.assign(blank(),{expenses:[]});
 refreshCats();
-const UI={view:'today',rep:{period:'month',anchor:today(),scope:'daily',open:null,hover:null},hist:{mk:mkOf(today()),cat:'all'},plan:{mk:mkOf(today())},dues:{mk:mkOf(today())}};
-const STATE_KEYS=['v','settings','incomes','savings','fixed','planned','goals','cards','billPaid','sample','setup'];
+const UI={view:'today',rep:{period:'month',anchor:today(),scope:'daily',open:null,hover:null},hist:{mk:mkOf(today()),cat:'all'},plan:{mk:mkOf(today())},dues:{mk:mkOf(today())},wealth:{tab:'nw',mode:'overview',range:4}};
+const STATE_KEYS=['v','settings','incomes','savings','fixed','planned','goals','cards','billPaid','nw','sample','setup'];
 const stateOnly=()=>Object.fromEntries(STATE_KEYS.map(k=>[k,S[k]]));
 
 const STORE={mode:'local',user:null,F:null,A:null,db:null,auth:null,ready:false,timer:null};
@@ -575,6 +601,7 @@ function sampleData(){
     {id:'g2',name:'Family trip abroad',target:400000,saved:60000,by:`${y+2}-05`,monthly:8000,rate:7},
   ];
   d.settings.billsFrom=addDays(t,-45);
+  d.nw=nwSample();
   d.cards=[
     {id:'c1',name:'HDFC Regalia',bank:'HDFC Bank',last4:'1234',network:'Visa',limit:300000,stmtDay:20,dueDay:8,autopay:false,fee:2500,feeMonth:`${y}-03`,waive:300000,fx:3.5,rate:3.6,rewards:'Points on every ₹150 spent',lounge:'12 visits a year',notes:'',active:true,since:addDays(t,-80)},
     {id:'c2',name:'SBI Cashback',bank:'SBI Card',last4:'5678',network:'Mastercard',limit:150000,stmtDay:5,dueDay:25,autopay:false,fee:999,feeMonth:`${y}-08`,waive:200000,fx:3.5,rate:3.75,rewards:'5% cashback on online spends',lounge:'',notes:'Fuel surcharge waiver',active:true,since:addDays(t,-80)},
@@ -585,7 +612,7 @@ function sampleData(){
 function isDueStatic(f,mk){const m=+mk.slice(5);const k=FREQ[f.freq||'monthly'];return (((m-(f.startMonth||1))%k)+k)%k===0}
 
 /* ============ shell ============ */
-const TABS=[['today','Today'],['history','History'],['reports','Reports'],['plan','Plan'],['goals','Goals'],['dues','Bills']];
+const TABS=[['today','Today'],['history','History'],['reports','Reports'],['plan','Plan'],['wealth','Wealth'],['dues','Bills']];
 function shell(){
   let nDue=0;try{nDue=dueNow().length}catch(e){}
   const bdg=id=>id==='dues'&&nDue?`<i class="badge" aria-label="${nDue} due">${nDue}</i>`:'';
@@ -608,7 +635,7 @@ function render(){
   document.getElementById('app').hidden=false;$('#tabbar').hidden=false;$('#fab').hidden=false;const gt=$('#gate');if(gt)gt.remove();
   shell();
   const v=$('#view');
-  ({today:vToday,history:vHistory,reports:vReports,plan:vPlan,goals:vGoals,dues:vDues}[UI.view]||vToday)(v);
+  ({today:vToday,history:vHistory,reports:vReports,plan:vPlan,wealth:vWealth,goals:vGoals,dues:vDues}[UI.view]||vToday)(v);
 }
 
 /* ============ TODAY ============ */
@@ -661,7 +688,7 @@ function vToday(v){
   v.innerHTML=`${head(`${WD[now.getDay()]}, ${now.getDate()} ${MONTH[now.getMonth()]}`,'Today')}
   ${sampleBanner()}
   <div class="grid2"><div class="col">
-    ${dueSection()}
+    ${dueSection()}${nwReminder()}
     <section class="card">
       <div class="hero">
         <div class="ring">${ring(spent,allow)}<div class="center"><div class="big num ${left<0?'over':''}">${inr(Math.abs(left))}</div><div class="cap">${left<0?'over today’s budget':'left to spend today'}</div></div></div>
@@ -1320,6 +1347,256 @@ function seedSampleBills(){
   }
 }
 
+/* ============ NET WORTH (Wealth tab) ============ */
+const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const mMonth=mk=>MONF[+mk.slice(5)-1];
+const mLong=mk=>mMonth(mk)+' '+mk.slice(0,4);
+const mShort=mk=>MON[+mk.slice(5)-1]+' '+mk.slice(2,4);
+const sgn=n=>{n=Math.round(n);return n===0?'₹0':(n>0?'+':'−')+'₹'+Math.abs(n).toLocaleString('en-IN')};
+const pctTxt=p=>(p>=0?'+':'−')+Math.abs(p).toFixed(1)+'%';
+function nwBlank(){return{groups:[{id:'cash',name:'Cash & bank',kind:'asset'},{id:'inv',name:'Investments',kind:'asset'},{id:'oth',name:'Other assets',kind:'asset'},{id:'liab',name:'Liabilities',kind:'liab'}],items:[],snaps:{},remind:{on:false,day:1}}}
+const NW=()=>{if(!S.nw||!S.nw.groups)S.nw=nwBlank();if(!S.nw.snaps)S.nw.snaps={};if(!S.nw.items)S.nw.items=[];if(!S.nw.remind)S.nw.remind={on:false,day:1};return S.nw};
+const nwMks=()=>Object.keys(NW().snaps).sort();
+const nwPrev=mk=>{const a=nwMks().filter(k=>k<mk);return a.length?a[a.length-1]:null};
+const nwGroup=id=>NW().groups.find(g=>g.id===id);
+function nwTot(mk){
+  const N=NW(),sn=N.snaps[mk];if(!sn)return null;
+  const g={};N.groups.forEach(x=>g[x.id]={cur:0,inv:0,n:0,hasInv:false,kind:x.kind});
+  let net=0,asset=0,liab=0,ti=0,tc=0;const notCounted=[];
+  N.items.forEach(it=>{const v=sn.v[it.id];if(!v)return;const gr=g[it.group];if(!gr)return;const c=+v.c||0;
+    gr.n++;gr.cur+=c;if(it.type==='inv'){gr.inv+=+v.i||0;gr.hasInv=true}else gr.inv+=c;
+    if(it.count===false){notCounted.push({it,c});return}
+    if(gr.kind==='liab'){liab+=c;net-=c}else{asset+=c;net+=c;if(it.type==='inv'){ti+=+v.i||0;tc+=c}}});
+  return{net,asset,liab,g,ti,tc,notCounted,sn};
+}
+function nwGain(mk,gid){const N=NW(),sn=N.snaps[mk];let i=0,c=0,n=0;if(!sn)return null;
+  N.items.forEach(it=>{if(it.group!==gid||it.type!=='inv'||it.count===false)return;const v=sn.v[it.id];if(!v)return;i+=+v.i||0;c+=+v.c||0;n++});
+  return n&&i>0?{i,c,gain:c-i,pct:(c-i)/i*100}:null}
+function dChip(d,bad){if(Math.round(d)===0)return '<span class="chip mute">No change</span>';const good=bad?d<0:d>0;return `<span class="chip ${good?'good':'over'}">${sgn(d)}</span>`}
+
+function nwChart(mks){
+  const pts=mks.map(k=>nwTot(k).net);const W=320,H=132,pl=8,pr=8,pt=18,pb=24;
+  const mn=Math.min(...pts),mx=Math.max(...pts);const span=(mx-mn)||Math.abs(mx)||1;const lo=mn-span*.18,hi=mx+span*.18;
+  const x=i=>pl+(pts.length>1?i*(W-pl-pr)/(pts.length-1):(W-pl-pr)/2);const y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  const line=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(p).toFixed(1)}`).join(' ');
+  const area=`${line} L${x(pts.length-1).toFixed(1)} ${H-pb} L${x(0).toFixed(1)} ${H-pb} Z`;
+  const lab=[0,Math.floor((pts.length-1)/2),pts.length-1].filter((v,i,a)=>a.indexOf(v)===i);
+  const li=pts.length-1;
+  return `<svg class="nwchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Net worth over the last ${pts.length} months, from ${inrC(pts[0])} to ${inrC(pts[li])}">
+   <path d="${area}" fill="var(--accent-soft)"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+   ${pts.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p).toFixed(1)}" r="${i===li?4.2:2.4}" fill="${i===li?'var(--accent)':'var(--card)'}" stroke="var(--accent)" stroke-width="1.6"/>`).join('')}
+   <text x="${Math.min(x(li),W-pr).toFixed(1)}" y="${(y(pts[li])-9).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--ink)">${inrC(pts[li])}</text>
+   ${lab.map(i=>`<text x="${x(i).toFixed(1)}" y="${H-7}" text-anchor="${i===0?'start':i===li?'end':'middle'}" font-size="10" fill="var(--ink3)">${mShort(mks[i])}</text>`).join('')}</svg>`;
+}
+
+function wealthSwitch(){const W=UI.wealth;return `<div class="seg full" role="group" aria-label="Wealth section" style="margin-bottom:14px"><button data-act="wTab" data-t="nw" aria-pressed="${W.tab==='nw'}">Net worth</button><button data-act="wTab" data-t="goals" aria-pressed="${W.tab==='goals'}">Goals</button></div>`}
+function vWealth(v){
+  if(UI.wealth.tab==='goals'){vGoals(v);v.querySelector('.head').insertAdjacentHTML('afterend',wealthSwitch());return}
+  const N=NW(),mks=nwMks(),cur=mkOf(today());
+  const top=`${head('Everything you own and owe','Net worth')}${wealthSwitch()}${sampleBanner()}`;
+  if(!N.items.length){
+    v.innerHTML=`${top}<section class="card"><div class="empty"><b style="color:var(--ink)">Track what you own and owe</b><br>Add your bank accounts, investments, gold and loans once. Each month you only type the new balances, and Kharcha works out your net worth and the trend.<div class="btnrow" style="justify-content:center;margin-top:14px"><button class="pillbtn" data-act="nwManage">${I('plus')} Set up items</button></div></div></section>`;return}
+  const bar=`<div class="btnrow" style="margin-bottom:14px;align-items:center"><button class="pillbtn" data-act="nwUpdate" data-mk="${cur}">${I('plus')} ${N.snaps[cur]?'Edit':'Update'} ${mMonth(cur)}</button><button class="pillbtn ghost" data-act="nwManage">Items</button>
+    ${mks.length?`<div class="seg" style="margin-left:auto" role="group" aria-label="View"><button data-act="wMode" data-m="overview" aria-pressed="${UI.wealth.mode==='overview'}">Overview</button><button data-act="wMode" data-m="table" aria-pressed="${UI.wealth.mode==='table'}">Table</button></div>`:''}</div>`;
+  if(!mks.length){v.innerHTML=`${top}${bar}<section class="card"><div class="empty">No months yet. Tap <b>Update ${mMonth(cur)}</b> and enter today’s balances.</div></section>`;return}
+  if(UI.wealth.mode==='table'){v.innerHTML=`${top}${bar}${nwTable()}`;const tw=v.querySelector('.tblwrap');if(tw)tw.scrollLeft=tw.scrollWidth;return}
+  const last=mks[mks.length-1],T=nwTot(last),pm=nwPrev(last),P=pm?nwTot(pm):null;
+  const dNet=P?T.net-P.net:0,pct=P&&P.net?dNet/Math.abs(P.net)*100:null;
+  const hero=`<section class="card nwhero"><div class="label">Net worth · ${mLong(last)}</div><div class="big num">${inr(T.net)}</div>
+    ${P?`<div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${dChip(dNet)}<span class="sub">${pct==null?'':pctTxt(pct)+' '}vs ${mMonth(pm)}</span></div>`:'<div class="sub" style="margin-top:6px">First month recorded</div>'}
+    ${mks.length>1?nwChart(mks.slice(-12)):''}
+    ${last<cur?`<div class="note">${mMonth(cur)} isn’t added yet. The numbers above are from ${mMonth(last)}.</div>`:''}</section>`;
+  const rows=N.groups.filter(g=>T.g[g.id]&&T.g[g.id].n).map(g=>{
+    const cg=T.g[g.id],pg=P&&P.g[g.id]?P.g[g.id].cur:null,liab=g.kind==='liab',gn=nwGain(last,g.id);
+    return `<div class="nwrow"><div class="l"><b>${esc(g.name)}</b>${liab?' <span class="tag mute">Subtracted</span>':''}
+      ${gn?`<div class="sub"><span style="white-space:nowrap">Invested ${inr(gn.i)}</span> · <span style="white-space:nowrap">Gain ${sgn(gn.gain)} (${pctTxt(gn.pct)})</span></div>`:''}</div>
+      <div class="r"><div class="num"><b>${inr(cg.cur)}</b></div>${pg==null?'':`<div style="margin-top:3px">${dChip(cg.cur-pg,liab)}</div>`}</div></div>`}).join('');
+  const nc=T.notCounted.length?`<div class="note">Not counted in your total: ${T.notCounted.map(x=>`${esc(x.it.name)} ${inr(x.c)}`).join(' · ')}</div>`:'';
+  const what=`<section class="card"><div class="card-head"><div><h2>${P?'What changed':'Where it stands'}</h2><div class="sub">${P?`${mMonth(pm)} to ${mMonth(last)}`:mLong(last)}</div></div></div>${rows}${nc}</section>`;
+  const list=`<section class="card"><div class="card-head"><div><h2>Month by month</h2><div class="sub">Tap a month to edit it</div></div></div>${[...mks].reverse().slice(0,36).map(k=>{const t=nwTot(k),p=nwPrev(k),pt=p?nwTot(p):null;
+    return `<button class="nwrow" data-act="nwUpdate" data-mk="${k}"><span class="l"><b>${mLong(k)}</b></span><span class="r"><span class="num"><b>${inr(t.net)}</b></span>${pt?`<span style="display:block;margin-top:3px">${dChip(t.net-pt.net)}</span>`:''}</span></button>`}).join('')}</section>`;
+  v.innerHTML=`${top}${bar}<div class="grid2"><div class="col">${hero}${list}</div><div class="col">${what}</div></div>`;
+}
+
+function nwTable(){
+  const N=NW(),all=nwMks(),r=UI.wealth.range;const mks=r==='all'?all:all.slice(-r);
+  const T=Object.fromEntries(mks.map(k=>[k,nwTot(k)]));
+  const num=x=>x==null||x===''?'<span class="mute">–</span>':Math.round(x).toLocaleString('en-IN');
+  let b='';
+  N.groups.forEach(g=>{
+    const its=N.items.filter(it=>it.group===g.id&&mks.some(k=>N.snaps[k].v[it.id]));if(!its.length)return;
+    b+=`<tr class="grp"><td>${esc(g.name)}${g.kind==='liab'?' (subtracted)':''}</td><td colspan="${mks.length*2}"></td></tr>`;
+    its.forEach(it=>{b+=`<tr><td>${esc(it.name)}${it.count===false?' <span class="mute">· not counted</span>':''}</td>${mks.map(k=>{const v=N.snaps[k].v[it.id];
+      return it.type==='inv'?`<td>${num(v?v.i:null)}</td><td>${num(v?v.c:null)}</td>`:`<td>${num(v?v.c:null)}</td><td></td>`}).join('')}</tr>`});
+    b+=`<tr class="tot"><td>Total ${esc(g.name.toLowerCase())}</td>${mks.map(k=>{const x=T[k].g[g.id];return `<td>${x&&x.hasInv?num(x.inv):''}</td><td>${x&&x.n?num(x.cur):'<span class="mute">–</span>'}</td>`}).join('')}</tr>`});
+  b+=`<tr class="tot"><td>Assets counted</td>${mks.map(k=>`<td></td><td>${num(T[k].asset)}</td>`).join('')}</tr>
+   <tr class="tot"><td>Liabilities</td>${mks.map(k=>`<td></td><td>${T[k].liab?'−'+num(T[k].liab):'<span class="mute">–</span>'}</td>`).join('')}</tr>
+   <tr class="net"><td>NET WORTH</td>${mks.map(k=>`<td></td><td>${num(T[k].net)}</td>`).join('')}</tr>
+   <tr><td>Change</td>${mks.map(k=>{const p=nwPrev(k);const c=p?T[k].net-nwTot(p).net:null;return `<td></td><td>${c==null?'<span class="mute">–</span>':dChip(c)}</td>`}).join('')}</tr>
+   <tr><td>Investment gain</td>${mks.map(k=>`<td></td><td>${T[k].ti>0?`<span class="${T[k].tc>=T[k].ti?'gainp':'gainn'}">${pctTxt((T[k].tc-T[k].ti)/T[k].ti*100)}</span>`:'<span class="mute">–</span>'}</td>`).join('')}</tr>`;
+  const w=UI.wealth.range;
+  return `<section class="card"><div class="card-head"><div><h2>Your months</h2><div class="sub">First column is what you put in, second is what it’s worth now</div></div></div>
+   <div class="btnrow" style="margin-bottom:12px;align-items:center"><div class="seg" role="group" aria-label="Months shown">${[[4,'Last 4'],[12,'Last 12'],['all','All']].map(([k,l])=>`<button data-act="wRange" data-r="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div><button class="pillbtn ghost sm" style="margin-left:auto" data-act="nwCsv">Download CSV</button></div>
+   <div class="tblwrap"><table class="nwt"><thead><tr><th></th>${mks.map(k=>`<th colspan="2" class="m">${mShort(k)}</th>`).join('')}</tr>
+   <tr class="sub2"><th></th>${mks.map(()=>'<th>Invested</th><th>Current</th>').join('')}</tr></thead><tbody>${b}</tbody></table></div></section>`;
+}
+function nwCsv(){
+  const N=NW(),rows=[['Month','Group','Item','Invested','Current','Counted in net worth']];
+  nwMks().forEach(mk=>{const sn=N.snaps[mk];N.groups.forEach(g=>N.items.filter(i=>i.group===g.id&&sn.v[i.id]).forEach(it=>{const v=sn.v[it.id];rows.push([mk,g.name,it.name,it.type==='inv'?v.i:'',v.c,it.count===false?'no':'yes'])}));rows.push([mk,'','NET WORTH','',Math.round(nwTot(mk).net),''])});
+  const csv=rows.map(r=>r.map(x=>{x=String(x??'');return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`net-worth-${today()}.csv`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function nwReminder(){
+  const N=S.nw;if(!N||!N.remind||!N.remind.on||!N.items||!N.items.length)return '';
+  const t=today(),mk=mkOf(t);if(+t.slice(8)<(N.remind.day||1)||(N.snaps&&N.snaps[mk]))return '';
+  return `<section class="card"><div class="card-head" style="margin:0"><div><h2>Update your net worth</h2><div class="sub">Add ${mMonth(mk)}’s balances. It takes a minute.</div></div><button class="pillbtn sm" data-act="nwUpdate" data-mk="${mk}">Update</button></div></section>`}
+
+/* --- monthly update sheet --- */
+let NU=null;
+function nwItemsFor(mk){const N=NW(),ex=N.snaps[mk];return N.items.filter(it=>(ex&&ex.v[it.id])||(!it.hidden&&!(it.from&&it.from>mk)))}
+function openNwUpdate(mk){
+  const N=NW();mk=mk||mkOf(today());const ex=N.snaps[mk],prev=nwPrev(mk);
+  NU={mk,date:ex?ex.date:today(),note:ex?ex.note||'':'',v:{},prev};
+  const src=ex?ex.v:(prev?N.snaps[prev].v:{});
+  nwItemsFor(mk).forEach(it=>{const s=src[it.id];const f=n=>n==null?'':Math.round(n).toLocaleString('en-IN');NU.v[it.id]={i:s?f(s.i):'',c:s?f(s.c):''}});
+  drawNwUpdate();
+}
+function nuCopy(){const N=NW();if(!NU.prev)return;const src=N.snaps[NU.prev].v;const f=n=>n==null?'':Math.round(n).toLocaleString('en-IN');
+  Object.keys(NU.v).forEach(id=>{const s=src[id];if(s)NU.v[id]={i:f(s.i),c:f(s.c)}});drawNwUpdate();toast(`Copied from ${mMonth(NU.prev)}`)}
+function drawNwUpdate(){
+  const N=NW(),its=nwItemsFor(NU.mk),ex=N.snaps[NU.mk],pv=NU.prev?N.snaps[NU.prev].v:{};
+  const f=(it,k,lab)=>`<label>${lab}<input class="field num" inputmode="decimal" data-nu="${k}" data-id="${it.id}" value="${esc(NU.v[it.id][k])}" placeholder="0" autocomplete="off"></label>`;
+  const body=N.groups.map(g=>{const gi=its.filter(i=>i.group===g.id);if(!gi.length)return '';
+    return `<div class="label" style="margin-top:8px">${esc(g.name)}${g.kind==='liab'?' · subtracted':''}</div>`+gi.map(it=>{const p=pv[it.id];
+      const hint=`<span class="hint" data-hint="${it.id}">${p?`last ${inr(p.c)}`:'new'}</span>`;
+      const nm=`<div class="nuhead"><span>${esc(it.name)}${it.count===false?' <span class="tag mute">Not counted</span>':''}</span>${hint}</div>`;
+      return it.type==='inv'?`<div class="nuitem">${nm}<div class="two">${f(it,'i','Invested (₹)')}${f(it,'c','Current value (₹)')}</div><div class="gainline" data-gain="${it.id}"></div></div>`
+        :`<div class="nuitem">${nm}${f(it,'c','Amount (₹)')}</div>`}).join('')}).join('');
+  const html=`${sTitle('Update '+mMonth(NU.mk)+' '+NU.mk.slice(0,4))}
+  <div class="form">
+   <div class="nwstick"><div><div class="label">Net worth</div><b class="num" id="nuNet" style="font-size:22px"></b></div><div id="nuDelta" style="text-align:right"></div></div>
+   <div class="two"><label>Date of check<input class="field" type="date" data-nu="date" value="${esc(NU.date)}"></label>
+     <div style="display:flex;align-items:flex-end">${NU.prev?`<button class="pillbtn ghost sm" style="width:100%;height:42px;justify-content:center" data-act="nuCopy">Copy ${mMonth(NU.prev)}</button>`:''}</div></div>
+   ${body||'<div class="empty">No items yet. Add some in Items.</div>'}
+   <label>Note (optional)<textarea class="field" data-nu="note" maxlength="200" placeholder="Bonus came in, sold some shares…">${esc(NU.note)}</textarea></label>
+   <div class="note" style="margin:0">Leave a box empty to skip it this month. Gold and other assets you’ve switched off are shown but never counted.</div>
+   <button class="save" data-act="nuSave">Save ${mMonth(NU.mk)}</button>
+   ${ex?'<button class="pillbtn ghost sm danger" style="align-self:center" data-act="nuDel">Delete this month</button>':''}
+  </div>`;
+  if(sheetEl)setSheet(html);else openSheet(html);nuRefresh();
+}
+function nuRefresh(){
+  const N=NW();let net=0;const pv=NU.prev?N.snaps[NU.prev].v:{};
+  Object.entries(NU.v).forEach(([id,x])=>{const it=N.items.find(i=>i.id===id);if(!it)return;const hasC=String(x.c).trim()!=='';const c=toNum(x.c);
+    if(hasC&&it.count!==false){const g=nwGroup(it.group);net+=g&&g.kind==='liab'?-c:c}
+    const gl=document.querySelector(`[data-gain="${id}"]`);if(gl){const i=toNum(x.i);gl.innerHTML=i>0&&hasC?`<span class="chip ${c>=i?'good':'over'}">Gain ${sgn(c-i)} (${pctTxt((c-i)/i*100)})</span>`:''}
+    const h=document.querySelector(`[data-hint="${id}"]`),p=pv[id];if(h&&p)h.innerHTML=`last ${inr(p.c)}${hasC&&Math.round(c-p.c)?` · ${sgn(c-p.c)}`:''}`});
+  const n=$('#nuNet');if(n)n.textContent=inr(net);
+  const d=$('#nuDelta');if(d){const pt=NU.prev?nwTot(NU.prev):null;d.innerHTML=pt?`${dChip(net-pt.net)}<div class="sub">vs ${mMonth(NU.prev)}</div>`:''}
+}
+function saveNwUpdate(){
+  const N=NW(),v={};let n=0;
+  for(const [id,x] of Object.entries(NU.v)){const it=N.items.find(i=>i.id===id);if(!it)continue;const cs=String(x.c).trim(),is=String(x.i).trim();
+    if(it.type==='inv'){if(cs===''&&is==='')continue;if(cs===''||is===''){toast(`Fill both boxes for ${it.name}, or leave both empty`);return}v[id]={i:toNum(is),c:toNum(cs)}}
+    else{if(cs==='')continue;v[id]={c:toNum(cs)}}n++}
+  if(!n){toast('Enter at least one balance');return}
+  const old=N.snaps[NU.mk];if(old)Object.keys(old.v).forEach(id=>{if(!(id in NU.v))v[id]=old.v[id]});
+  N.snaps[NU.mk]={date:/^\d{4}-\d\d-\d\d$/.test(NU.date)?NU.date:today(),note:NU.note.trim(),v};
+  persist(true);closeSheet();render();toast(`${mMonth(NU.mk)} saved`);
+}
+function delNwMonth(){const mk=NU.mk,old=NW().snaps[mk];confirmSheet(`Delete ${mLong(mk)} from your net worth history?`,'Delete',()=>{delete NW().snaps[mk];persist(true);render();toast(`${mMonth(mk)} deleted`,()=>{NW().snaps[mk]=old;persist(true);render()})})}
+
+/* --- items and groups --- */
+function openNwManage(){closeSheet(true);drawNwManage()}
+function nwItemTags(it,g){const t=[];t.push(`<span class="chip mute">${it.type==='inv'?'Invested + current':'Amount'}</span>`);
+  if(g&&g.kind==='liab')t.push('<span class="chip warn">Subtracted</span>');else t.push(it.count===false?'<span class="chip mute">Not counted</span>':'<span class="chip good">Counted</span>');
+  if(it.hidden)t.push('<span class="chip mute">Hidden</span>');return t.join(' ')}
+function drawNwManage(){
+  const N=NW();
+  const html=`${sTitle('Net worth items')}
+  <div class="form">
+   <div class="hint">Add or reorder what you track. Hiding an item keeps its past months. Switch an item off to keep tracking it without adding it to your total.</div>
+   ${N.groups.map(g=>{const its=N.items.filter(i=>i.group===g.id);
+     return `<div><div class="nwgh"><button class="label" style="text-align:left" data-act="nwEditGroup" data-id="${g.id}">${esc(g.name)}${g.kind==='liab'?' · subtracted':''} ✎</button><button class="pillbtn ghost sm" data-act="nwAddItem" data-g="${g.id}">${I('plus')} Add item</button></div>
+      ${its.length?its.map((it,i)=>`<div class="nwrow ${it.hidden?'off':''}"><button class="l" style="text-align:left;flex:1" data-act="nwEditItem" data-id="${it.id}"><b>${esc(it.name)}</b><div style="margin-top:4px">${nwItemTags(it,g)}</div></button>
+        <div style="display:flex"><button class="mini" data-act="nwMove" data-id="${it.id}" data-d="-1" ${i===0?'disabled':''} aria-label="Move up">${I('up')}</button><button class="mini" data-act="nwMove" data-id="${it.id}" data-d="1" ${i===its.length-1?'disabled':''} aria-label="Move down">${I('down')}</button></div></div>`).join(''):'<div class="hint" style="padding:6px 0">Nothing here yet.</div>'}</div>`}).join('')}
+   <button class="pillbtn ghost" data-act="nwAddGroup">${I('plus')} Add a new group</button>
+   <div class="label" style="margin-top:8px">Monthly reminder</div>
+   <div class="toggle"><span>Remind me on Today<div class="hint">Shows a card until you save the month</div></span><button class="sw" role="switch" aria-checked="${!!N.remind.on}" data-act="nwRemind" aria-label="Monthly reminder"></button></div>
+   ${N.remind.on?`<div><div class="hint" style="margin-bottom:6px">Start reminding from day</div><div class="seg full" role="group" aria-label="Reminder day">${[1,3,5,7,10].map(n=>`<button data-act="nwRemDay" data-n="${n}" aria-pressed="${N.remind.day===n}">${n}</button>`).join('')}</div></div>`:''}
+   <button class="save" data-act="close">Done</button>
+  </div>`;
+  if(sheetEl)setSheet(html);else openSheet(html);
+}
+let NI=null;
+function openNwItem(id,gid){
+  const N=NW();const it=id?N.items.find(x=>x.id===id):null;
+  NI=it?{...it,_new:false,locked:Object.values(N.snaps).some(s=>s.v[it.id])}:{id:uid(),name:'',group:gid||'cash',type:(gid==='inv'?'inv':'amt'),count:true,hidden:false,from:mkOf(today()),_new:true,locked:false};
+  drawNwItem();
+}
+function drawNwItem(){
+  const N=NW(),i=NI,g=nwGroup(i.group);
+  const html=`${sTitle(i._new?'Add item':'Edit item')}
+  <div class="form">
+   <label>Name<input class="field" data-ni="name" value="${esc(i.name)}" maxlength="40" placeholder="HDFC savings, Mutual funds, Gold…" autocomplete="off"></label>
+   <div><div class="label" style="margin-bottom:6px">Group</div><div class="hscroll wrap">${N.groups.map(x=>`<button class="fchip" data-act="nwIGroup" data-g="${x.id}" aria-pressed="${i.group===x.id}">${esc(x.name)}</button>`).join('')}</div></div>
+   <div><div class="label" style="margin-bottom:6px">What you track</div><div class="seg full" role="group" aria-label="Tracking type"><button data-act="nwIType" data-t="amt" aria-pressed="${i.type==='amt'}" ${i.locked?'disabled':''}>Amount only</button><button data-act="nwIType" data-t="inv" aria-pressed="${i.type==='inv'}" ${i.locked?'disabled':''}>Invested + current</button></div>
+     <div class="hint" style="margin-top:6px">${i.locked?'This can’t change once the item has history.':i.type==='inv'?'Two boxes each month: what you put in and what it’s worth now. Shows your gain.':'One box each month. Good for bank balances, gold and loans.'}</div></div>
+   ${g&&g.kind==='liab'?'<div class="note" style="margin:0">This group is subtracted from your net worth.</div>':`<div class="toggle"><span>Counts in net worth<div class="hint">Off keeps tracking it without adding it to your total</div></span><button class="sw" role="switch" aria-checked="${i.count!==false}" data-act="nwICount" aria-label="Counts in net worth"></button></div>`}
+   <label>First tracked from<input class="field" type="month" data-ni="from" value="${esc(i.from||'')}"></label>
+   ${i._new?'':`<div class="toggle"><span>Hide this item<div class="hint">It stops appearing in new months, past months stay</div></span><button class="sw" role="switch" aria-checked="${!!i.hidden}" data-act="nwIHide" aria-label="Hide item"></button></div>`}
+   <button class="save" data-act="nwISave">${i._new?'Add item':'Save'}</button>
+   ${i._new?'':'<button class="pillbtn ghost sm danger" style="align-self:center" data-act="nwIDel">Delete item</button>'}
+   <button class="pillbtn ghost sm" style="align-self:center" data-act="nwManage">Back to items</button>
+  </div>`;
+  if(sheetEl)setSheet(html);else openSheet(html);
+}
+function saveNwItem(){
+  const N=NW(),i=NI,name=i.name.trim();if(!name){toast('Give the item a name');return}
+  const o={id:i.id,name,group:i.group,type:i.type,count:nwGroup(i.group)?.kind==='liab'?true:i.count!==false,hidden:!!i.hidden,from:i.from||''};
+  const k=N.items.findIndex(x=>x.id===o.id);if(k>=0)N.items[k]=o;else N.items.push(o);
+  persist(true);drawNwManage();render();toast(i._new?'Item added':'Item saved');
+}
+function delNwItem(){const i=NI;confirmSheet(`Delete “${esc(i.name)}”? Its numbers are removed from every month. To keep history, hide it instead.`,'Delete',()=>{const N=NW();N.items=N.items.filter(x=>x.id!==i.id);Object.values(N.snaps).forEach(s=>{delete s.v[i.id]});
+  Object.keys(N.snaps).forEach(k=>{if(!Object.keys(N.snaps[k].v).length)delete N.snaps[k]});persist(true);render();drawNwManage();toast('Item deleted')})}
+function nwMove(id,dir){const N=NW(),it=N.items.find(x=>x.id===id);if(!it)return;const idx=N.items.map((x,k)=>x.group===it.group?k:-1).filter(k=>k>=0);
+  const p=idx.indexOf(N.items.indexOf(it)),q=p+dir;if(q<0||q>=idx.length)return;const a=idx[p],b=idx[q];[N.items[a],N.items[b]]=[N.items[b],N.items[a]];persist(true);drawNwManage()}
+let NG=null;
+function openNwGroup(id){const g=id?nwGroup(id):null;NG=g?{...g,_new:false}:{id:uid(),name:'',kind:'asset',_new:true};drawNwGroup()}
+function drawNwGroup(){
+  const N=NW(),n=N.items.filter(i=>i.group===NG.id).length;
+  const html=`${sTitle(NG._new?'New group':'Edit group')}<div class="form">
+   <label>Group name<input class="field" data-ng="name" value="${esc(NG.name)}" maxlength="30" placeholder="Crypto, Property, Loans…" autocomplete="off"></label>
+   ${NG._new?`<div><div class="label" style="margin-bottom:6px">Is it something you own or owe?</div><div class="seg full" role="group"><button data-act="nwGKind" data-k="asset" aria-pressed="${NG.kind==='asset'}">I own it</button><button data-act="nwGKind" data-k="liab" aria-pressed="${NG.kind==='liab'}">I owe it</button></div><div class="hint" style="margin-top:6px">Things you owe are subtracted from your net worth.</div></div>`:''}
+   <button class="save" data-act="nwGSave">${NG._new?'Add group':'Save'}</button>
+   ${NG._new?'':(n?`<div class="hint" style="text-align:center">Move or delete its ${n} item${n>1?'s':''} before deleting the group.</div>`:'<button class="pillbtn ghost sm danger" style="align-self:center" data-act="nwGDel">Delete group</button>')}
+   <button class="pillbtn ghost sm" style="align-self:center" data-act="nwManage">Back to items</button></div>`;
+  if(sheetEl)setSheet(html);else openSheet(html);
+}
+function saveNwGroup(){const N=NW(),name=NG.name.trim();if(!name){toast('Give the group a name');return}
+  const k=N.groups.findIndex(x=>x.id===NG.id);if(k>=0)N.groups[k].name=name;else N.groups.push({id:NG.id,name,kind:NG.kind});persist(true);drawNwManage();render()}
+document.addEventListener('input',ev=>{const el=ev.target;if(!el.dataset)return;
+  if(el.dataset.nu&&NU){const f=el.dataset.nu;if(f==='date')NU.date=el.value;else if(f==='note')NU.note=el.value;else if(NU.v[el.dataset.id]){NU.v[el.dataset.id][f]=el.value;nuRefresh()}}
+  else if(el.dataset.ni&&NI){NI[el.dataset.ni]=el.value}
+  else if(el.dataset.ng&&NG){NG[el.dataset.ng]=el.value}});
+
+/* sample data for the demo */
+function nwSample(){
+  const n=nwBlank();const cur=mkOf(today());
+  const it=(id,name,group,type,o={})=>n.items.push(Object.assign({id,name,group,type,count:true,hidden:false,from:''},o));
+  it('n1','HDFC Savings','cash','amt');it('n2','SBI Salary','cash','amt');it('n3','Emergency FD','cash','amt');
+  it('n4','Mutual funds','inv','inv');it('n5','Stocks','inv','inv');it('n6','PPF','inv','inv');it('n7','NPS','inv','inv');
+  it('n8','Gold','oth','amt');it('n9','Car','oth','amt',{count:false});
+  it('n10','Credit card dues','liab','amt');it('n11','Personal loan','liab','amt');
+  for(let k=0;k<6;k++){const mk=addMonths(cur,k-5),w=(k*7919)%11*1000;
+    n.snaps[mk]={date:`${mk}-${k===5?pad(Math.min(+today().slice(8),28)):'28'}`,note:'',v:{
+      n1:{c:85000+k*3000+w},n2:{c:42000+((k*3571)%9)*3000},n3:{c:300000},
+      n4:{i:900000+k*25000,c:1120000+k*30000+w*4},n5:{i:350000+k*10000,c:420000+k*5000-((k*13)%5)*9000},n6:{i:380000+k*12500,c:410000+k*13000},n7:{i:120000+k*8000,c:134000+k*8800},
+      n8:{c:480000+k*4000+(k>2?20000:0)},n9:{c:650000-k*5000},
+      n10:{c:30000+((k*5113)%7)*6000},n11:{c:210000-k*10000}}}}
+  return n;
+}
+
 /* ============ goal editor ============ */
 let GL=null;
 function openGoal(id){const g=id?S.goals.find(x=>x.id===id):null;const y=new Date().getFullYear();
@@ -1516,6 +1793,31 @@ document.addEventListener('click',ev=>{
     case'goalAdd':goalAddSavings(d.id);break;
     case'mode':S.settings.mode=d.m;persist();openSettings();render();break;
     case'billLead':S.settings.billLead=+d.n;persist();openSettings();render();break;
+    case'wTab':UI.wealth.tab=d.t;render();break;
+    case'wMode':UI.wealth.mode=d.m;render();break;
+    case'wRange':UI.wealth.range=d.r==='all'?'all':+d.r;render();break;
+    case'nwUpdate':closeSheet(true);openNwUpdate(d.mk);break;
+    case'nuCopy':nuCopy();break;
+    case'nuSave':saveNwUpdate();break;
+    case'nuDel':delNwMonth();break;
+    case'nwManage':openNwManage();break;
+    case'nwAddItem':openNwItem(null,d.g);break;
+    case'nwEditItem':openNwItem(d.id);break;
+    case'nwMove':nwMove(d.id,+d.d);break;
+    case'nwIGroup':NI.group=d.g;if(nwGroup(d.g)?.kind==='liab')NI.count=true;drawNwItem();break;
+    case'nwIType':NI.type=d.t;drawNwItem();break;
+    case'nwICount':NI.count=NI.count===false;drawNwItem();break;
+    case'nwIHide':NI.hidden=!NI.hidden;drawNwItem();break;
+    case'nwISave':saveNwItem();break;
+    case'nwIDel':delNwItem();break;
+    case'nwAddGroup':openNwGroup();break;
+    case'nwEditGroup':openNwGroup(d.id);break;
+    case'nwGKind':NG.kind=d.k;drawNwGroup();break;
+    case'nwGSave':saveNwGroup();break;
+    case'nwGDel':{const N=NW();N.groups=N.groups.filter(x=>x.id!==NG.id);persist(true);drawNwManage();render();break}
+    case'nwRemind':{const r=NW().remind;r.on=!r.on;persist(true);drawNwManage();render();break}
+    case'nwRemDay':NW().remind.day=+d.n;persist(true);drawNwManage();break;
+    case'nwCsv':nwCsv();break;
     case'duesMonth':UI.dues.mk=addMonths(UI.dues.mk,+d.d);render();break;
     case'billTick':tickBill(d.k);break;
     case'billOpen':openBill(d.k);break;
