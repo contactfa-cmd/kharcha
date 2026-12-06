@@ -1396,7 +1396,7 @@ function seedSampleBills(){
   const t=today(),hv=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0);S.billPaid={};
   for(let m=mkOf(billsFrom());m<=addMonths(mkOf(t),1);m=addMonths(m,1))for(const it of billItems(m)){
     const amt=it.kind==='card'&&hv(it.key)%3?Math.round((6000+(hv(it.key)*137)%30000)/10)*10:0;
-    if(it.due<addDays(t,-3))S.billPaid[it.key]=Object.assign(amt?{amt}:{},{on:it.due});
+    if(it.due<=t)S.billPaid[it.key]=Object.assign(amt?{amt}:{},{on:it.due});
     else if(amt&&it.stmt<=t)S.billPaid[it.key]={amt};
   }
 }
